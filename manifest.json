@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "StackEdit Menubar Downloader",
+  "version": "1.0.0",
+  "description": "Download StackEdit files as .md and folders as .zip from the file tree menu.",
+  "author": "Yunus Melih Gozutok",
+  "permissions": ["downloads"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://stackedit.io/*"],
+      "js": ["jszip.min.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
